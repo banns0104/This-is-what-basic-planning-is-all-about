@@ -578,12 +578,24 @@
     border: 1px solid var(--line-soft);
     overflow: hidden;
   }
-  .wf-figure svg {
+  .wf-svg-wrap {
+    width: 100%;
+  }
+  .wf-svg-wrap svg {
     width: 100%;
     height: auto;
     display: block;
     max-width: 720px;
     margin: 0 auto;
+  }
+  .wf-mobile-hint {
+    display: none;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    text-align: center;
+    margin-bottom: 10px;
+    letter-spacing: 0.08em;
   }
   .wf-figure figcaption {
     margin-top: 16px;
@@ -626,6 +638,19 @@
   @media (max-width: 600px) {
     .wf-conditions { grid-template-columns: 1fr; }
     .wf-figure { padding: 20px 14px; }
+    .wf-svg-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -14px;
+      padding: 0 14px;
+      background: linear-gradient(90deg, transparent 90%, rgba(22,21,20,0.10));
+    }
+    .wf-svg-wrap svg {
+      min-width: 700px;
+      width: 700px;
+      max-width: none;
+    }
+    .wf-mobile-hint { display: block; }
   }
 
   @media (max-width: 600px) {
@@ -1175,6 +1200,8 @@
 
     <h3 class="audit-h">예시 · bewants Fact Sheet의 Lo-fi 와이어프레임</h3>
     <figure class="wf-figure">
+      <div class="wf-mobile-hint">← 좌우로 스와이프해서 전체 보기 →</div>
+      <div class="wf-svg-wrap">
       <svg viewBox="0 0 720 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bewants Fact Sheet 와이어프레임 예시" font-family="ui-sans-serif, system-ui, sans-serif">
         <defs>
           <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -1322,6 +1349,7 @@
           <text x="14" y="588" font-size="9" fill="#F2EDE3">광고 심의 통과본 (변경 금지)</text>
         </g>
       </svg>
+      </div>
       <figcaption>실제 영문 카피 · 위계(헤드 32px / 서브 14px / 본문 9-10px) · 레이아웃(4단 그리드, 좌우 분할) · 강조 영역 · 재량 영역 · 데이터 출처가 한 장에 모두.</figcaption>
     </figure>
 
